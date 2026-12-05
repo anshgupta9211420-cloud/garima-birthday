@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,126 +8,124 @@
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 20px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #ffd6e7, #e8d5ff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #713d60;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffe9f2, #fff0f5);
+    color: #63334b;
     text-align: center;
+    min-height: 100vh;
 }
 
-.card {
-    width: 100%;
-    max-width: 460px;
-    background: rgba(255,255,255,.96);
-    padding: 25px 20px;
-    border-radius: 25px;
-    box-shadow: 0 10px 35px #a85c8b44;
-    margin: auto;
+.page {
+    display: none;
+    padding: 35px 15px;
+    min-height: 100vh;
 }
 
-.hidden {
-    display: none !important;
+.active {
+    display: block;
 }
 
 h1 {
-    color: #e34d91;
+    color: #e84393;
+    margin-bottom: 20px;
 }
 
 h2 {
-    color: #d34b8c;
+    color: #d63384;
+    margin: 20px 0;
 }
 
 p {
+    font-size: 17px;
     line-height: 1.7;
-}
-
-.heart {
-    font-size: 55px;
-    animation: beat 1s infinite;
-}
-
-@keyframes beat {
-    50% { transform: scale(1.2); }
+    margin: 15px auto;
+    max-width: 650px;
 }
 
 button {
-    background: #e94d91;
+    background: #e84393;
     color: white;
     border: none;
-    padding: 13px 23px;
+    padding: 13px 28px;
     border-radius: 30px;
     font-size: 16px;
     cursor: pointer;
-    margin: 10px;
+    margin: 20px 8px;
+    transition: 0.3s;
 }
 
 button:hover {
-    background: #c92d73;
+    background: #c21869;
+    transform: scale(1.05);
 }
 
 input {
-    width: 85%;
     padding: 13px;
-    border: 1px solid pink;
-    border-radius: 12px;
+    width: 240px;
+    border: 2px solid #e84393;
+    border-radius: 25px;
+    text-align: center;
     font-size: 16px;
+    margin-top: 20px;
 }
 
-.hint {
-    background: #fff0f6;
-    padding: 15px;
+.card {
+    background: rgba(255,255,255,0.8);
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(200,80,130,0.15);
+}
+
+.video-box {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+video {
+    width: 100%;
     border-radius: 15px;
-    margin: 20px 0;
+    background: black;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
 
 .photo {
-    width: 100%;
-    max-height: 440px;
-    object-fit: cover;
+    width: 90%;
+    max-width: 350px;
     border-radius: 20px;
-    border: 5px solid #ffe0ed;
-    box-shadow: 0 5px 20px #e5a1c5;
-    margin: 15px 0;
+    margin: 20px auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
-.qr-section {
-    background: #fff3f8;
-    padding: 20px 12px;
-    border-radius: 20px;
-    margin: 20px 0;
+.qr-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
 }
 
-.qr {
-    width: 190px;
-    height: 190px;
-    object-fit: contain;
+.qr-box {
     background: white;
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid #f2c4dc;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
 }
 
-.qr-link {
-    display: inline-block;
+.qr-box img {
+    width: 180px;
+    max-width: 100%;
 }
 
-.footer {
-    font-size: 12px;
-    color: #a47b94;
-    margin-top: 25px;
-}
-
-#error {
-    color: red;
+.small {
+    font-size: 14px;
+    color: #99536f;
 }
 
 </style>
@@ -136,250 +133,230 @@ input {
 
 <body>
 
-<!-- PASSWORD SCREEN -->
+<!-- PAGE 1: PASSWORD -->
 
-<div class="card" id="login">
+<section id="passwordPage" class="page active">
 
-    <div class="heart">🔐</div>
+    <h1>❤️ A Special Surprise ❤️</h1>
 
-    <h1>Hey Garima! ❤️</h1>
+    <div class="card">
 
-    <p>A little surprise is waiting for you!</p>
-
-    <h3>First, solve this little mystery 😉</h3>
-
-    <div class="hint">
-        <strong>🔑 Password Hint</strong>
-
-        <p>Remember my fake birthday date! ❤️</p>
+        <h2>Hey Garima! 💗</h2>
 
         <p>
-            Example: Someone born on 11 Feb 2006
-            should enter:
+            Before entering your birthday surprise,
+            you have to answer one little question.
+
         </p>
 
-        <h3>11 February</h3>
+        <p>Remember my fake birthday  date ?  🎂</p>
+         <p>For ex: someone was born on 14 December </p>
+          <p>So password : 14 December (Take 1st letter as capital)</p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Enter the password"
+        >
+
+        <br>
+
+        <button onclick="checkPassword()">Unlock Surprise 🔓</button>
+
+        <p id="errorMessage" style="color:red;"></p>
+
     </div>
 
-    <input
-        type="password"
-        id="password"
-        placeholder="Enter secret password"
-    >
+</section>
 
-    <br>
 
-    <button onclick="checkPassword()">
-        Unlock My Surprise 🔓
-    </button>
+<!-- PAGE 2: VIDEO MEMORIES -->
 
-    <p id="error"></p>
+<section id="videoPage" class="page">
+
+    <h1>🎬 A Few Special Memories ❤️</h1>
+
+    <p>
+        Before the actual surprise,
+        I have something special for you.
+    </p>
+
+    <div class="card">
+        <div class="video-box">
+
+    <h2>Happy Birthday Chirkut!!❤️</h2>
+
+    <video controls playsinline preload="auto" width="100%">
+        <source src="./videos/video1.mp4" type="video/mp4">
+        Video cannot be played.
+    </video>
 
 </div>
 
-<!-- MAIN WEBSITE -->
+<div class="video-box">
 
-<div class="card hidden" id="mainContent">
+    <h2>December Girl!!(kuchu puchu) 💗</h2>
 
-    <section id="home">
+    <video controls playsinline preload="auto" width="100%">
+        <source src="./videos/video2.mp4" type="video/mp4">
+        Video cannot be played.
+    </video>
 
-        <div class="heart">💗</div>
+</div>
+        
 
-        <h1>Happy Birthday, Garima! 🎂</h1>
+</div>
 
-        <p>
-            Today is a little more special because
-            someone like you was born.
-        </p>
+        
 
-        <p>
-            I made something special for you.
-            Are you ready?
-        </p>
+    </div>
 
-        <button onclick="openSurprise()">
-            Open Your Surprise ✨
-        </button>
+    <button onclick="showPage('surprisePage')">
+        Move to Next Page ❤️ →
+    </button>
 
-    </section>
+</section>
 
-    <!-- BIRTHDAY SURPRISE -->
 
-    <section id="surprise" class="hidden">
+<!-- PAGE 3: BIRTHDAY SURPRISE -->
 
-        <h1>A Special Wish For You 🌸</h1>
+<section id="surprisePage" class="page">
+
+    <h1>🎂 Happy Birthday, Garima! ❤️</h1>
+
+    <div class="card">
+
+        <h2>Someone Special Deserves Something Special 💕</h2>
 
         <img
             src="photos/garima1.jpeg"
-            alt="A special birthday photo"
+            alt="Garima"
             class="photo"
         >
 
         <p>
-            May your smile never fade,<br>
-            may your dreams come true,<br>
-            and may every new day bring<br>
-            something beautiful into your life.
+            Happy Birthday, Garima! ❤️
         </p>
-
-        <h2>Keep Smiling! ❤️</h2>
-
-        <div style="font-size:40px;">
-            🎈 🎁 🎉
-        </div>
-
-        <hr>
-
-        <h2>Two Little Surprises For You 💌</h2>
 
         <p>
-            I have something special to share.
-            Scan these codes one by one. ❤️
+            I hope your special day is filled with happiness,
+            beautiful memories, endless smiles and everything
+            your heart wishes for.
         </p>
-
-        <!-- QR CODE 1: VOICE MESSAGE -->
-
-        <div class="qr-section">
-
-            <h2>🎙️ A Voice Message</h2>
-
-            <p>
-                Sometimes words are better spoken
-                than written.
-            </p>
-
-            <a
-                class="qr-link"
-                href="YOUR_VOICE_MESSAGE_LINK"
-                target="_blank"
-                rel="noopener"
-            >
-                <img
-                    src="qr/voice_qr.png"
-                    class="qr"
-                    alt="Voice message QR code"
-                >
-            </a>
-
-            <p>
-                Scan to hear something from my heart. ❤️
-            </p>
-
-            
-
-        </div>
-
-        <!-- QR CODE 2: PERSONAL DIARY PDF -->
-
-        <div class="qr-section">
-
-            <h2>📖 A Personal Diary</h2>
-
-            <p>
-                Some thoughts are kept in pages.
-                I want you to read these.
-            </p>
-
-            <a
-                class="qr-link"
-                href="YOUR_DIARY_PDF_LINK"
-                target="_blank"
-                rel="noopener"
-            >
-                <img
-                    src="qr/diary_qr.png"
-                    class="qr"
-                    alt="Personal diary QR code"
-                >
-            </a>
-
-            <p>
-                A few pages, many feelings. 💗
-            </p>
-
-
-        </div>
-
-        <h2>Stay Happy, Garima! 🌷</h2>
 
         <p>
-            You deserve all the beautiful things
-            life has to offer.
+            May this new year of your life bring you countless
+            reasons to smile. Keep shining and keep being
+            the wonderful person you are. 💗
+        </p>
+        <p>May be this time we are not meant to each other but still have feelings for you
+            that's why i send these and don't ask whyy? I have no answer for it and i know 
+            your mom told me to not reach you again I respect her and understand ...... 
+            but don't able to stop the feelings which i  got from the depth of my heart i don't want anything 
+            just urge to express me as well.
+            hopefully you got it.. 
+            Also As i told some special remains special .....💗💗
         </p>
 
-    </section>
+        <h2>Stay Happy Always! 🌸</h2>
+    
 
-    <div class="footer">
-        Made with a little bit of code
-        and a lot of good wishes ❤️
     </div>
 
-</div>
+
+    <!-- QR CODE SECTION -->
+
+    <h1>💌 Two Little Gifts For You</h1>
+
+    <div class="qr-container">
+
+        <div class="qr-box">
+
+            <h2>🎵 Special Voice Message</h2>
+
+            <img src="qr/voice_qr.png" alt="Voice Message QR">
+
+            <p>Scan this QR code for a special voice message. ❤️</p>
+
+        </div>
+
+
+        <div class="qr-box">
+
+            <h2>📖 Something You gave me </h2>
+
+            <img src="qr/diary_qr.png" alt="Dekh lo bhai">
+
+            <p>Some personal words and memories for you. 💗</p>
+
+        </div>
+
+    </div>
+
+    <h2>Once Again, Happy Birthday! 🎂❤️</h2>
+
+    <p class="small">Made with lots of love and care.</p>
+
+</section>
+
 
 <script>
 
-// PASSWORD SETTINGS
-
+// CHANGE THIS TO YOUR PASSWORD
 const SECRET_PASSWORD = "15 October";
+
 
 function checkPassword() {
 
-    const entered =
-        document.getElementById("password").value.trim();
+    const enteredPassword =
+        document.getElementById("passwordInput").value.trim();
 
     if (
-        entered.toLowerCase() ===
+        enteredPassword.toLowerCase() ===
         SECRET_PASSWORD.toLowerCase()
     ) {
 
-        document.getElementById("login")
-            .classList.add("hidden");
-
-        document.getElementById("mainContent")
-            .classList.remove("hidden");
+        showPage("videoPage");
 
     } else {
 
-        document.getElementById("error").innerText =
-            "Wrong password! Try again 😉❤️";
+        document.getElementById("errorMessage").innerText =
+            "Oops! Wrong password. Try again ❤️";
 
     }
 
 }
 
-// OPEN BIRTHDAY SURPRISE
 
-function openSurprise() {
+function showPage(pageId) {
 
-    document.getElementById("home")
-        .classList.add("hidden");
+    // Stop videos when leaving the video page
+    document.querySelectorAll("video").forEach(video => {
+        video.pause();
+    });
 
-    document.getElementById("surprise")
-        .classList.remove("hidden");
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
 
-}
+    document.getElementById(pageId).classList.add("active");
 
-// OPEN VOICE MESSAGE
-
-function openVoice() {
-
-    window.open(
-        "YOUR_VOICE_MESSAGE_LINK",
-        "_blank"
-    );
+    window.scrollTo(0, 0);
 
 }
 
-// OPEN PERSONAL DIARY
 
-function openDiary() {
+// Allow Enter key for password
+document.getElementById("passwordInput").addEventListener(
+    "keypress",
+    function(event) {
 
-    window.open(
-        "YOUR_DIARY_PDF_LINK",
-        "_blank"
-    );
+        if (event.key === "Enter") {
+            checkPassword();
+        }
 
-}
+    }
+);
 
 </script>
 
