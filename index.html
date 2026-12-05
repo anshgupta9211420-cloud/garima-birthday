@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Garima ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #e8d5ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #713d60;
+    text-align: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255,255,255,.96);
+    padding: 25px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #a85c8b44;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    color: #e34d91;
+}
+
+h2 {
+    color: #d34b8c;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+button {
+    background: #e94d91;
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #c92d73;
+}
+
+input {
+    width: 85%;
+    padding: 13px;
+    border: 1px solid pink;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.hint {
+    background: #fff0f6;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.photo {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #ffe0ed;
+    box-shadow: 0 5px 20px #e5a1c5;
+    margin: 15px 0;
+}
+
+.qr-section {
+    background: #fff3f8;
+    padding: 20px 12px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.qr {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #f2c4dc;
+}
+
+.qr-link {
+    display: inline-block;
+}
+
+.footer {
+    font-size: 12px;
+    color: #a47b94;
+    margin-top: 25px;
+}
+
+#error {
+    color: red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+
+<div class="card" id="login">
+
+    <div class="heart">🔐</div>
+
+    <h1>Hey Garima! ❤️</h1>
+
+    <p>A little surprise is waiting for you!</p>
+
+    <h3>First, solve this little mystery 😉</h3>
+
+    <div class="hint">
+        <strong>🔑 Password Hint</strong>
+
+        <p>Remember my fake birthday date! ❤️</p>
+
+        <p>
+            Example: Someone born on 11 Feb 2006
+            should enter:
+        </p>
+
+        <h3>11 February</h3>
+    </div>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter secret password"
+    >
+
+    <br>
+
+    <button onclick="checkPassword()">
+        Unlock My Surprise 🔓
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div class="card hidden" id="mainContent">
+
+    <section id="home">
+
+        <div class="heart">💗</div>
+
+        <h1>Happy Birthday, Garima! 🎂</h1>
+
+        <p>
+            Today is a little more special because
+            someone like you was born.
+        </p>
+
+        <p>
+            I made something special for you.
+            Are you ready?
+        </p>
+
+        <button onclick="openSurprise()">
+            Open Your Surprise ✨
+        </button>
+
+    </section>
+
+    <!-- BIRTHDAY SURPRISE -->
+
+    <section id="surprise" class="hidden">
+
+        <h1>A Special Wish For You 🌸</h1>
+
+        <img
+            src="photos/garima1.jpeg"
+            alt="A special birthday photo"
+            class="photo"
+        >
+
+        <p>
+            May your smile never fade,<br>
+            may your dreams come true,<br>
+            and may every new day bring<br>
+            something beautiful into your life.
+        </p>
+
+        <h2>Keep Smiling! ❤️</h2>
+
+        <div style="font-size:40px;">
+            🎈 🎁 🎉
+        </div>
+
+        <hr>
+
+        <h2>Two Little Surprises For You 💌</h2>
+
+        <p>
+            I have something special to share.
+            Scan these codes one by one. ❤️
+        </p>
+
+        <!-- QR CODE 1: VOICE MESSAGE -->
+
+        <div class="qr-section">
+
+            <h2>🎙️ A Voice Message</h2>
+
+            <p>
+                Sometimes words are better spoken
+                than written.
+            </p>
+
+            <a
+                class="qr-link"
+                href="YOUR_VOICE_MESSAGE_LINK"
+                target="_blank"
+                rel="noopener"
+            >
+                <img
+                    src="qr/voice_qr.png"
+                    class="qr"
+                    alt="Voice message QR code"
+                >
+            </a>
+
+            <p>
+                Scan to hear something from my heart. ❤️
+            </p>
+
+            
+
+        </div>
+
+        <!-- QR CODE 2: PERSONAL DIARY PDF -->
+
+        <div class="qr-section">
+
+            <h2>📖 A Personal Diary</h2>
+
+            <p>
+                Some thoughts are kept in pages.
+                I want you to read these.
+            </p>
+
+            <a
+                class="qr-link"
+                href="YOUR_DIARY_PDF_LINK"
+                target="_blank"
+                rel="noopener"
+            >
+                <img
+                    src="qr/diary_qr.png"
+                    class="qr"
+                    alt="Personal diary QR code"
+                >
+            </a>
+
+            <p>
+                A few pages, many feelings. 💗
+            </p>
+
+
+        </div>
+
+        <h2>Stay Happy, Garima! 🌷</h2>
+
+        <p>
+            You deserve all the beautiful things
+            life has to offer.
+        </p>
+
+    </section>
+
+    <div class="footer">
+        Made with a little bit of code
+        and a lot of good wishes ❤️
+    </div>
+
+</div>
+
+<script>
+
+// PASSWORD SETTINGS
+
+const SECRET_PASSWORD = "15 October";
+
+function checkPassword() {
+
+    const entered =
+        document.getElementById("password").value.trim();
+
+    if (
+        entered.toLowerCase() ===
+        SECRET_PASSWORD.toLowerCase()
+    ) {
+
+        document.getElementById("login")
+            .classList.add("hidden");
+
+        document.getElementById("mainContent")
+            .classList.remove("hidden");
+
+    } else {
+
+        document.getElementById("error").innerText =
+            "Wrong password! Try again 😉❤️";
+
+    }
+
+}
+
+// OPEN BIRTHDAY SURPRISE
+
+function openSurprise() {
+
+    document.getElementById("home")
+        .classList.add("hidden");
+
+    document.getElementById("surprise")
+        .classList.remove("hidden");
+
+}
+
+// OPEN VOICE MESSAGE
+
+function openVoice() {
+
+    window.open(
+        "YOUR_VOICE_MESSAGE_LINK",
+        "_blank"
+    );
+
+}
+
+// OPEN PERSONAL DIARY
+
+function openDiary() {
+
+    window.open(
+        "YOUR_DIARY_PDF_LINK",
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
